@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary brand color -->
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="primary_light">#1E88E5</color>
+    <color name="accent">#00B0FF</color>
+    <color name="accent_green">#00C853</color>
+    <color name="accent_orange">#FF6D00</color>
+    <color name="accent_red">#D50000</color>
+
+    <!-- Background colors -->
+    <color name="background">#F0F4F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="card_bg">#FFFFFF</color>
+
+    <!-- Text colors -->
+    <color name="text_primary">#1A1A2E</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_hint">#9CA3AF</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Status colors -->
+    <color name="status_taken">#00C853</color>
+    <color name="status_pending">#FF6D00</color>
+    <color name="status_overdue">#D50000</color>
+    <color name="status_upcoming">#1565C0</color>
+
+    <!-- Divider / border -->
+    <color name="divider">#E5E7EB</color>
+    <color name="ripple">#1A1565C0</color>
+
+    <!-- Gradient colors -->
+    <color name="gradient_start">#1565C0</color>
+    <color name="gradient_end">#0D47A1</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+</resources>

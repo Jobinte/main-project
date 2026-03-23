@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#00B0FF</color>
+    <color name="accent_green">#00C853</color>
+    <color name="accent_orange">#FF6D00</color>
+    <color name="accent_red">#D50000</color>
+    <color name="background">#F0F4F8</color>
+    <color name="black">#000000</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="divider">#E5E7EB</color>
+    <color name="gradient_end">#0D47A1</color>
+    <color name="gradient_start">#1565C0</color>
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="primary_light">#1E88E5</color>
+    <color name="ripple">#1A1565C0</color>
+    <color name="status_overdue">#D50000</color>
+    <color name="status_pending">#FF6D00</color>
+    <color name="status_taken">#00C853</color>
+    <color name="status_upcoming">#1565C0</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_hint">#9CA3AF</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_primary">#1A1A2E</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="transparent">#00000000</color>
+    <color name="white">#FFFFFF</color>
+    <string name="add_patient">Add Patient</string>
+    <string name="already_have_account">Already have an account? Login</string>
+    <string name="app_name">VaccineTracker</string>
+    <string name="app_tagline">Smart Vaccine Reminder for Your Child</string>
+    <string name="blood_group">Blood Group</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="date_of_birth">Date of Birth</string>
+    <string name="default_web_client_id" translatable="false">570410939018-c108jign2uae3n873e3ag0438h336gs5.apps.googleusercontent.com</string>
+    <string name="dont_have_account">Don\'t have an account? Register</string>
+    <string name="email">Email</string>
+    <string name="error_empty_dob">Please select date of birth</string>
+    <string name="error_empty_email">Please enter your email</string>
+    <string name="error_empty_name">Please enter the child\'s name</string>
+    <string name="error_empty_password">Please enter your password</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_invalid_email">Please enter a valid email</string>
+    <string name="error_passwords_dont_match">Passwords do not match</string>
+    <string name="error_short_password">Password must be at least 6 characters</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="full_name">Full Name</string>
+    <string name="gcm_defaultSenderId" translatable="false">570410939018</string>
+    <string name="gender">Gender</string>
+    <string name="google_api_key" translatable="false">AIzaSyA6zMh4GmbTJgVx1IK4VoC6ndSG7Gj4b0c</string>
+    <string name="google_app_id" translatable="false">1:570410939018:android:ba0c0df0b9f4a8c804b373</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyA6zMh4GmbTJgVx1IK4VoC6ndSG7Gj4b0c</string>
+    <string name="google_storage_bucket" translatable="false">vaccinetracker-1c232.firebasestorage.app</string>
+    <string name="login">Login</string>
+    <string name="logout">Logout</string>
+    <string name="next_vaccine">Next Vaccine Due</string>
+    <string name="no_patients">No patients added yet.\nTap + to add your child.</string>
+    <string name="parent_name">Parent / Guardian Name</string>
+    <string name="parent_phone">Parent Phone Number</string>
+    <string name="password">Password</string>
+    <string name="patient_name">Child\'s Full Name</string>
+    <string name="project_id" translatable="false">vaccinetracker-1c232</string>
+    <string name="qr_instructions">Hold this QR code in front of the vaccine center\'s scanner to receive your token number.</string>
+    <string name="qr_title">Scan at Vaccine Center</string>
+    <string name="register">Register</string>
+    <string name="save">Save</string>
+    <string name="select_date">Select Date</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="status_overdue">⚠ Overdue</string>
+    <string name="status_pending">⏰ Pending</string>
+    <string name="status_taken">✓ Taken</string>
+    <string name="vaccine_schedule">Vaccine Schedule</string>
+    <string name="vaccine_taken">Mark as Taken</string>
+    <string name="view_qr">Show QR Code</string>
+    <style name="AppButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="backgroundTint">@color/primary</item>
+    </style>
+    <style name="AppButton.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="strokeColor">@color/primary</item>
+    </style>
+    <style name="AppInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxStrokeColor">@color/primary_light</item>
+        <item name="hintTextColor">@color/primary</item>
+    </style>
+    <style name="BodyText">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+    <style name="CardStyle" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">4dp</item>
+        <item name="cardBackgroundColor">@color/surface</item>
+    </style>
+    <style name="SectionTitle">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Theme.VaccineTracker" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:navigationBarColor">@color/primary_dark</item>
+    </style>
+    <style name="Theme.VaccineTracker.Splash" parent="Theme.VaccineTracker">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@color/primary</item>
+    </style>
+</resources>

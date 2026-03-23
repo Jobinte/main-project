@@ -1,0 +1,118 @@
+[
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_qr_code.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_qr_code.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_vaccine.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_vaccine.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_bg_gradient.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\bg_gradient.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_phone.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_phone.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_notification.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_notification.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\layout_activity_qr_display.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\layout\\activity_qr_display.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_bg_button_primary.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\bg_button_primary.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_email.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_email.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\layout_activity_add_patient.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\layout\\activity_add_patient.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_child.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_child.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\layout_activity_splash.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\layout\\activity_splash.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_lock.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_lock.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\layout_activity_login.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_add.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_add.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_search.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_search.xml"
+    },
+    {
+        "merged": "com.vaccinetracker.app-merged_res-40:/layout_activity_login.xml.flat",
+        "source": "com.vaccinetracker.app-main-42:/layout/activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_google.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_google.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\layout_item_vaccine.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\layout\\item_vaccine.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_calendar.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_calendar.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\layout_activity_register.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\layout\\activity_register.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_blood.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_blood.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_person.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_person.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_bg_search.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\bg_search.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\layout_activity_feedback.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\layout\\activity_feedback.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\layout_item_patient.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\layout\\item_patient.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\layout_activity_home.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\layout\\activity_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_bg_card_white.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\bg_card_white.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\layout_activity_patient_profile.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\layout\\activity_patient_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-merged_res-40:\\drawable_ic_back.xml.flat",
+        "source": "C:\\Users\\jobin\\.gradle\\daemon\\8.5\\com.vaccinetracker.app-main-42:\\drawable\\ic_back.xml"
+    }
+]

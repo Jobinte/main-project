@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "570410939018",
+    "project_id": "vaccinetracker-1c232",
+    "storage_bucket": "vaccinetracker-1c232.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:570410939018:android:ba0c0df0b9f4a8c804b373",
+        "android_client_info": {
+          "package_name": "com.vaccinetracker"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "570410939018-c108jign2uae3n873e3ag0438h336gs5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA6zMh4GmbTJgVx1IK4VoC6ndSG7Gj4b0c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "570410939018-c108jign2uae3n873e3ag0438h336gs5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

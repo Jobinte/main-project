@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — VaccineTracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Admin-specific styles ── */
+    .admin-main {
+      padding: 28px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ── Summary Bar ── */
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .summary-card {
+      padding: 20px 22px;
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: var(--transition);
+    }
+    .summary-card:hover { background: var(--bg-card-hov); transform: translateY(-2px); }
+    .summary-card .sc-val {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .summary-card .sc-label { font-size: 12px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+    .sc-val.accent  { background: linear-gradient(135deg, #4fd1c5, #6c63ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .sc-val.warning { color: var(--warning); }
+    .sc-val.success { color: var(--success); }
+    .sc-val.purple  { color: #a78bfa; }
+
+    /* ── Section Header ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ── Filter Tabs ── */
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+    .filter-tab {
+      padding: 7px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-tab.active {
+      background: rgba(79,209,197,0.12);
+      border-color: rgba(79,209,197,0.4);
+      color: var(--accent);
+    }
+
+    /* ── Token Table ── */
+    .token-table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead {
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    td {
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--text-primary);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.025); }
+
+    .token-num-cell {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 60px;
+    }
+    .patient-name-cell { font-weight: 600; font-size: 14px; }
+    .vaccine-cell { color: var(--text-muted); font-size: 12px; }
+    .actions-cell { white-space: nowrap; }
+    .actions-cell .flex { gap: 8px; }
+
+    /* Time display */
+    .time-cell { color: var(--text-muted); font-size: 12px; }
+
+    /* ── Completed Row style ── */
+    tr.row-done td { opacity: 0.45; }
+    tr.row-done .token-num-cell { color: var(--success); }
+
+    /* ── Blood group pill ── */
+    .blood-pill {
+      display: inline-block;
+      background: rgba(108,99,255,0.15);
+      color: #a78bfa;
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* ── Add Vaccine Modal ── */
+    .suggest-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .suggest-chip {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(79,209,197,0.1);
+      border: 1px solid rgba(79,209,197,0.25);
+      color: var(--accent);
+      font-size: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .suggest-chip:hover { background: rgba(79,209,197,0.2); }
+
+    .dose-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .dose-chip {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(108,99,255,0.1);
+      border: 1px solid rgba(108,99,255,0.25);
+      color: #a78bfa;
+      font-size: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .dose-chip:hover { background: rgba(108,99,255,0.2); }
+
+    /* Patient info in modal header */
+    .modal-patient-info {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      font-size: 13px;
+    }
+    .modal-patient-info strong { color: var(--accent); }
+
+    /* Done confirm overlay inside modal */
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .confirm-overlay.open { opacity: 1; pointer-events: all; }
+    .confirm-box {
+      background: #0f1c2e;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      text-align: center;
+      width: min(380px, 90vw);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .confirm-box h3 { font-size: 18px; margin-bottom: 10px; }
+    .confirm-box p  { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; line-height: 1.6; }
+    .confirm-actions { display: flex; gap: 10px; justify-content: center; }
+
+    /* Live indicator */
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+    }
+    .live-dot::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: blink 1.5s infinite;
+      display: inline-block;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* ── Feedback Section ── */
+    .feedback-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .feedback-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .feedback-card:hover { background: var(--bg-card-hov); }
+    .feedback-card.unread {
+      border-left: 3px solid var(--accent);
+    }
+    .feedback-card .fb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .feedback-card .fb-subject {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .feedback-card .fb-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .feedback-card .fb-message {
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.6;
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    .badge-unread {
+      background: rgba(79,209,197,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(79,209,197,0.3);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+    }
+
+    .loading-state {
+      text-align: center;
+      padding: 60px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ── Header ── -->
+  <header class="page-header">
+    <a class="logo" href="index.html">
+      <div class="logo-icon">💉</div>
+      <div>
+        <div class="logo-title">VaccineTracker</div>
+        <div class="logo-sub">Admin Panel</div>
+      </div>
+    </a>
+    <div style="display:flex; align-items:center; gap:20px;">
+      <div class="live-dot">LIVE</div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">📷 Scanner</a>
+        <a href="admin.html" class="nav-link active">🛡️ Admin Panel</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main class="admin-main">
+    <!-- Summary Cards -->
+    <div class="summary-bar">
+      <div class="summary-card">
+        <div class="sc-val accent" id="stat-total">—</div>
+        <div class="sc-label">Total Today</div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-val warning" id="stat-waiting">—</div>
+        <div class="sc-label">⏳ Waiting</div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-val success" id="stat-done">—</div>
+        <div class="sc-label">✅ Done</div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-val purple" id="stat-date">—</div>
+        <div class="sc-label">Session Date</div>
+      </div>
+    </div>
+
+    <!-- Token List -->
+    <div class="section-header">
+      <div class="section-title">
+        🎫 Token Queue
+        <span class="badge badge-warn" id="waiting-badge">0</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="waiting" onclick="setFilter('waiting', this)">Waiting</button>
+          <button class="filter-tab" data-filter="done" onclick="setFilter('done', this)">Done</button>
+          <button class="filter-tab" data-filter="all" onclick="setFilter('all', this)">All</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="token-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Patient</th>
+            <th>DOB</th>
+            <th>Blood</th>
+            <th>Parent / Phone</th>
+            <th>Next Vaccine</th>
+            <th>Status</th>
+            <th>Time</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="token-tbody">
+          <tr>
+            <td colspan="9">
+              <div class="loading-state"><div class="spinner"></div> Loading tokens…</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Feedback & Queries Section -->
+    <div class="section-header" style="margin-top: 36px;">
+      <div class="section-title">
+        📩 Feedback &amp; Queries
+        <span class="badge badge-warn" id="feedback-unread-badge">0</span>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-fb-filter="unread" onclick="setFeedbackFilter('unread', this)">Unread</button>
+        <button class="filter-tab" data-fb-filter="all" onclick="setFeedbackFilter('all', this)">All</button>
+      </div>
+    </div>
+
+    <div class="feedback-list" id="feedback-list">
+      <div class="loading-state"><div class="spinner"></div> Loading feedback…</div>
+    </div>
+  </main>
+
+  <!-- ── Add Vaccine Modal ── -->
+  <div class="modal-overlay" id="vax-modal">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h2>💉 Add Vaccine / Booster</h2>
+      <div class="modal-sub">This will be added to the patient's profile immediately.</div>
+
+      <div class="modal-patient-info" id="modal-patient-info">
+        Patient: —
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Vaccine Name *</label>
+        <input class="form-input" id="vax-name" type="text" placeholder="e.g. Covishield, MMR, Flu Shot…" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Dose *</label>
+          <input class="form-input" id="vax-dose" type="text" placeholder="e.g. 1st Dose, Booster…" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date Administered *</label>
+          <input class="form-input" id="vax-date" type="date" />
+        </div>
+      </div>
+
+      <!-- Booster Scheduling Section -->
+      <div class="form-group">
+        <label class="toggle-wrap" for="vax-has-booster">
+          <input type="checkbox" id="vax-has-booster" onchange="toggleBoosterFields(this.checked)" />
+          <span class="toggle-label">Schedule Booster / Next Dose?</span>
+        </label>
+        
+        <div class="booster-section" id="booster-section">
+          <div class="form-group">
+            <label class="form-label">Next Dose Name</label>
+            <input class="form-input" id="booster-name" type="text" placeholder="e.g. 2nd Dose, Booster…" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Next Due Date</label>
+            <input class="form-input" id="booster-date" type="date" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Notes (optional)</label>
+        <input class="form-input" id="vax-notes" type="text" placeholder="Batch number, observations…" />
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-danger" onclick="closeVaxModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitVaccine()" id="vax-submit-btn">
+          💉 Add Vaccine
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Service Modal (Mark Done / Select Vaccines) ── -->
+  <div class="modal-overlay" id="service-modal">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h2>🩺 Service Patient</h2>
+      <div class="modal-sub">Select the vaccines being administered today.</div>
+
+      <div class="modal-patient-info" id="service-patient-info">
+        Patient: —
+      </div>
+
+      <label class="form-label">Pending / Overdue Vaccines</label>
+      <div class="vax-list" id="service-vax-list">
+        <!-- Dyn. populated -->
+        <div class="loading-state"><div class="spinner"></div> Loading…</div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-danger" onclick="closeServiceModal()">Cancel</button>
+        <button class="btn btn-success" onclick="confirmDone()" id="confirm-yes-btn">
+          ✅ Confirm & Mark Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast Container ── -->
+  <div id="toast-container"></div>
+
+  <!-- ── Firebase SDKs ── -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

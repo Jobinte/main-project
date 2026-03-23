@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_web_client_id" translatable="false">570410939018-c108jign2uae3n873e3ag0438h336gs5.apps.googleusercontent.com</string>
+    <string name="gcm_defaultSenderId" translatable="false">570410939018</string>
+    <string name="google_api_key" translatable="false">AIzaSyA6zMh4GmbTJgVx1IK4VoC6ndSG7Gj4b0c</string>
+    <string name="google_app_id" translatable="false">1:570410939018:android:ba0c0df0b9f4a8c804b373</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyA6zMh4GmbTJgVx1IK4VoC6ndSG7Gj4b0c</string>
+    <string name="google_storage_bucket" translatable="false">vaccinetracker-1c232.firebasestorage.app</string>
+    <string name="project_id" translatable="false">vaccinetracker-1c232</string>
+</resources>
